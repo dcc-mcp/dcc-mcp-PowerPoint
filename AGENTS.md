@@ -28,7 +28,8 @@ production COM path (dcc-mcp-office M1).
 | `src/dcc_mcp_powerpoint/layers.py` | opt-in smart layers: `::layer=` name tags, visibility/z-order/recolor/assign |
 | `src/dcc_mcp_powerpoint/edits.py` | opt-in ppt-patch/1.0 engine: text/images/slides/layers, all-or-nothing |
 | `src/dcc_mcp_powerpoint/plugins.py` | stdlib-only plugin registry: discover/validate/run (subprocess contract) |
-| `src/dcc_mcp_powerpoint/sidecar/office_host.py` | launcher: locate/verify/start `office-host.exe --app=powerpoint` |
+| `src/dcc_mcp_powerpoint/host_client.py` | resolve `dcc-office-host.exe` and invoke its stdio RPC interface |
+| `src/dcc_mcp_powerpoint/sidecar/office_host.py` | placeholder for a future named-pipe launcher; spawn is not wired |
 | `src/dcc_mcp_powerpoint/skills/powerpoint-deck/` | SKILL.md + tools.yaml + scripts (generate/validate/render) + RECIPES |
 | `src/dcc_mcp_powerpoint/skills/powerpoint-edit/` | slide_tree + edit_deck (depends: powerpoint-deck) |
 | `src/dcc_mcp_powerpoint/skills/powerpoint-layers/` | layer list/visibility/reorder/recolor/assign |
@@ -43,8 +44,8 @@ production COM path (dcc-mcp-office M1).
 - `dcc-mcp-core` (pip) — gateway, skills runtime, sidecar lifecycle.
 - `dcc-mcp-office` — Rust crates (`dcc-mcp-office-protocol`,
   `dcc-mcp-office-ir`, `dcc-mcp-office-tools`, `dcc-mcp-office-security`)
-  + the `office-host` C# binaries distributed via
-  `dcc-mcp-release-artifacts`.
+  and the C# host. The Windows standalone build bundles that host; the
+  Python client resolves an existing executable and does not download it.
 - `dcc-mcp-computer-use` — UIA/visual fallback is reused, not rebuilt.
 
 ## Capabilities owned here (proposal §11.2)

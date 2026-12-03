@@ -45,8 +45,11 @@ Agent → dcc-mcp-gateway (Rust, dcc-mcp-core)
 ```
 
 - Gateway + sidecar lifecycle: existing `dcc-mcp-core` machinery.
-- `office-host`: shared C# runtime from `dcc-mcp-office`
-  (download/verify/launch via `dcc-mcp-release-artifacts`).
+- `dcc-office-host`: shared C# runtime from `dcc-mcp-office`. The Windows
+  standalone bundle includes the host; the Python client resolves it from
+  `DCC_OFFICE_HOST`, the executable's `lib` directory, or `PATH`, in that order.
+  It does not automatically download or verify the host. See the
+  [installation guide](install.md) for bundle verification and setup.
 - This repo owns: PowerPoint IR semantics, `powerpoint.deck.generate` /
   `powerpoint.slide.compose` / `powerpoint.slide.render`, template
   registry entries, and the PowerPoint skill packs.
